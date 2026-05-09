@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USP — Nutrição Esportiva & Obesidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0f0f0;
+    --text2: #888;
+    --text3: #555;
+    --blue: #4a9eff;
+    --blue-dim: rgba(74,158,255,0.12);
+    --green: #3ecf8e;
+    --green-dim: rgba(62,207,142,0.12);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.12);
+    --red: #ff5555;
+    --red-dim: rgba(255,85,85,0.1);
+    --purple: #9b8afb;
+    --purple-dim: rgba(155,138,251,0.12);
+    --pink: #f06292;
+    --pink-dim: rgba(240,98,146,0.1);
+    --teal: #26c6da;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+    min-height: 100vh;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-left h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    margin-bottom: 3px;
+  }
+
+  .header-left p {
+    font-size: 12px;
+    color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .metric:hover { border-color: var(--border2); }
+
+  .metric-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .metric-value {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-sub {
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--border2); }
+
+  .card-title {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 14px;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .progress-pct {
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: var(--blue);
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .progress-track {
+    background: var(--surface2);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .progress-fill {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--blue);
+    width: 7.9%;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-meta {
+    display: flex;
+    gap: 20px;
+  }
+
+  .progress-meta span {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .progress-meta span.warn {
+    color: var(--amber);
+  }
+
+  .mod-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mod-row:last-child { border-bottom: none; }
+
+  .mod-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mod-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    min-width: 24px;
+  }
+
+  .mod-name {
+    font-size: 12px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .mod-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+  }
+
+  .badge {
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+  }
+
+  .badge-warn { background: var(--amber-dim); color: var(--amber); border-color: rgba(245,166,35,0.2); }
+  .badge-blue { background: var(--blue-dim); color: var(--blue); border-color: rgba(74,158,255,0.2); }
+  .badge-gray { background: rgba(255,255,255,0.04); color: var(--text3); border-color: var(--border); }
+  .badge-ok { background: var(--green-dim); color: var(--green); border-color: rgba(62,207,142,0.2); }
+
+  .sep { height: 1px; background: var(--border); margin: 10px 0; }
+
+  .area-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+
+  .area-row:last-child { margin-bottom: 0; }
+
+  .area-label {
+    font-size: 11px;
+    color: var(--text2);
+    width: 130px;
+    flex-shrink: 0;
+  }
+
+  .area-track {
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 99px;
+    height: 4px;
+    overflow: hidden;
+  }
+
+  .area-fill { height: 4px; border-radius: 99px; }
+
+  .area-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-size: 10px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .tcc-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(155,138,251,0.06);
+    border: 1px solid rgba(155,138,251,0.15);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-top: 10px;
+  }
+
+  .tcc-bar span {
+    font-size: 11px;
+    color: var(--purple);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .tcc-bar-track {
+    flex: 1;
+    background: rgba(155,138,251,0.1);
+    border-radius: 99px;
+    height: 3px;
+    overflow: hidden;
+  }
+
+  .tcc-bar-fill {
+    height: 3px;
+    border-radius: 99px;
+    background: var(--purple);
+    width: 0%;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>USP — Nutrição Esportiva & Obesidade</h1>
+    <p>Especialização · Turma 2026 · 410h · Abr 2026 → Dez 2027</p>
+  </div>
+  <div class="pill">
+    <span class="pill-dot"></span>
+    Em andamento
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric">
+    <div class="metric-accent" style="background: var(--blue);"></div>
+    <div class="metric-label">Módulos totais</div>
+    <div class="metric-value" style="color: var(--blue);">38</div>
+    <div class="metric-sub">410 horas</div>
+  </div>
+  <div class="metric">
+    <div class="metric-accent" style="background: var(--green);"></div>
+    <div class="metric-label">Concluídos</div>
+    <div class="metric-value" style="color: var(--green);">2</div>
+    <div class="metric-sub">Mód. 1 e 2</div>
+  </div>
+  <div class="metric">
+    <div class="metric-accent" style="background: var(--amber);"></div>
+    <div class="metric-label">Em andamento</div>
+    <div class="metric-value" style="color: var(--amber);">1</div>
+    <div class="metric-sub">Mód. 3 · Bioquímica</div>
+  </div>
+  <div class="metric">
+    <div class="metric-accent" style="background: var(--red);"></div>
+    <div class="metric-label">Próximo módulo</div>
+    <div class="metric-value" style="color: var(--red);">13d</div>
+    <div class="metric-sub">Mód. 4 · 22 mai</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">Progresso geral da especialização</div>
+  <div class="progress-header">
+    <div class="progress-pct">7,9%</div>
+    <div class="progress-label">3 de 38 módulos iniciados</div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="mainFill"></div>
+  </div>
+  <div class="progress-meta">
+    <span>Início · Abr 2026</span>
+    <span>Conclusão · Dez 2027</span>
+    <span>TCC · 03/12/2027</span>
+    <span class="warn">⚠ 3 revisões pendentes</span>
+  </div>
+  <div class="tcc-bar">
+    <span>TCC</span>
+    <div class="tcc-bar-track">
+      <div class="tcc-bar-fill"></div>
+    </div>
+    <span>não iniciado · prazo Dez 2027</span>
+  </div>
+</div>
+
+<div class="grid2">
+
+  <div class="card" style="margin-bottom:0;">
+    <div class="card-title">Revisões pendentes</div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--amber);"></span>
+      <span class="mod-num">M3</span>
+      <span class="mod-name">Bioquímica e Bioenergética</span>
+      <span class="mod-date">12/mai</span>
+      <span class="badge badge-warn">urgente</span>
+    </div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--text3);"></span>
+      <span class="mod-num">M1</span>
+      <span class="mod-name">Prática clínica · Obesidade fetal</span>
+      <span class="mod-date">14/mai</span>
+      <span class="badge badge-gray">pendente</span>
+    </div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--text3);"></span>
+      <span class="mod-num">M2</span>
+      <span class="mod-name">Metodologia Científica I</span>
+      <span class="mod-date">14/mai</span>
+      <span class="badge badge-gray">pendente</span>
+    </div>
+    <div class="sep"></div>
+    <div style="font-size:11px; color: var(--text3); font-family: 'DM Mono', monospace;">3 tasks criadas · 1h cada</div>
+  </div>
+
+  <div class="card" style="margin-bottom:0;">
+    <div class="card-title">Próximos módulos</div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--blue);"></span>
+      <span class="mod-num">M4</span>
+      <span class="mod-name">Fisiologia do exercício</span>
+      <span class="mod-date">22/mai</span>
+      <span class="badge badge-blue">13d</span>
+    </div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--purple);"></span>
+      <span class="mod-num">M5</span>
+      <span class="mod-name">Sistema Digestório</span>
+      <span class="mod-date">12/jun</span>
+      <span class="badge badge-gray">34d</span>
+    </div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--pink);"></span>
+      <span class="mod-num">M6</span>
+      <span class="mod-name">Sistema Endócrino</span>
+      <span class="mod-date">26/jun</span>
+      <span class="badge badge-gray">48d</span>
+    </div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--pink);"></span>
+      <span class="mod-num">M7</span>
+      <span class="mod-name">Caso clínico · Endócrino</span>
+      <span class="mod-date">08/jul</span>
+      <span class="badge badge-gray">60d</span>
+    </div>
+    <div class="mod-row">
+      <span class="mod-dot" style="background: var(--pink);"></span>
+      <span class="mod-num">M8</span>
+      <span class="mod-name">Sistema Cardiovascular</span>
+      <span class="mod-date">10/jul</span>
+      <span class="badge badge-gray">62d</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="card" style="margin-top:10px;">
+  <div class="card-title">Distribuição por área temática</div>
+  <div class="area-row">
+    <span class="area-label">Nutrição Esportiva</span>
+    <div class="area-track"><div class="area-fill" style="width:100%; background: var(--blue);"></div></div>
+    <span class="area-count">13 mód.</span>
+  </div>
+  <div class="area-row">
+    <span class="area-label">Obesidade</span>
+    <div class="area-track"><div class="area-fill" style="width:77%; background: var(--red);"></div></div>
+    <span class="area-count">10 mód.</span>
+  </div>
+  <div class="area-row">
+    <span class="area-label">Clínica</span>
+    <div class="area-track"><div class="area-fill" style="width:62%; background: var(--pink);"></div></div>
+    <span class="area-count">8 mód.</span>
+  </div>
+  <div class="area-row">
+    <span class="area-label">Pesquisa / TCC</span>
+    <div class="area-track"><div class="area-fill" style="width:31%; background: var(--purple);"></div></div>
+    <span class="area-count">4 mód.</span>
+  </div>
+  <div class="area-row">
+    <span class="area-label">Metabolismo</span>
+    <div class="area-track"><div class="area-fill" style="width:23%; background: var(--green);"></div></div>
+    <span class="area-count">3 mód.</span>
+  </div>
+  <div class="area-row">
+    <span class="area-label">Bioquímica / Fisiologia</span>
+    <div class="area-track"><div class="area-fill" style="width:15%; background: var(--amber);"></div></div>
+    <span class="area-count">2 mód.</span>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="footer-text">Life OS · Tiago · USP Nutrição Esportiva & Obesidade</span>
+  <span class="footer-text" id="lastUpdate"></span>
+</div>
+
+<script>
+  document.getElementById('lastUpdate').textContent = 'atualizado ' + new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' });
+  setTimeout(() => {
+    document.getElementById('mainFill').style.width = '7.9%';
+  }, 300);
+</script>
+
+</body>
+</html>
